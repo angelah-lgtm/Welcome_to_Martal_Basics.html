@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Martal — Martal Basics | Martal Group</title>
+<style>
+  :root{
+    --navy:#0f2a43;
+    --navy-2:#153a5c;
+    --teal:#1aa89a;
+    --teal-2:#12857a;
+    --bg:#f4f7f9;
+    --card:#ffffff;
+    --ink:#152436;
+    --muted:#5b6b7a;
+    --border:#e1e8ed;
+    --good:#1c8a5f;
+    --bad:#c0392b;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(15,42,67,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .app{ display:flex; min-height:100vh; }
+
+  .sidebar{
+    width:280px; flex-shrink:0;
+    background:linear-gradient(180deg,var(--navy),var(--navy-2));
+    color:#fff; padding:24px 18px;
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  .brand{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#9fc4d8; margin-bottom:2px; }
+  .brand-title{ font-size:19px; font-weight:700; margin-bottom:22px; line-height:1.3; }
+  .nav-item{
+    display:flex; align-items:center; gap:10px; padding:11px 12px;
+    border-radius:10px; margin-bottom:4px; cursor:pointer; font-size:14px;
+    color:#d7e4ec; transition:background 0.15s;
+  }
+  .nav-item:hover{ background:rgba(255,255,255,0.08); }
+  .nav-item.active{ background:rgba(26,168,154,0.25); color:#fff; font-weight:600; }
+  .nav-check{
+    width:18px; height:18px; border-radius:50%; border:2px solid rgba(255,255,255,0.35);
+    flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px;
+  }
+  .nav-check.done{ background:var(--teal); border-color:var(--teal); }
+  .nav-num{ font-size:11px; color:#8aa3b5; width:14px; }
+  .sidebar-progress{ margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15); }
+  .sidebar-progress-label{ font-size:12px; color:#9fc4d8; margin-bottom:6px; display:flex; justify-content:space-between; }
+  .progress-track{ height:7px; background:rgba(255,255,255,0.15); border-radius:6px; overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--teal); border-radius:6px; transition:width 0.3s; }
+  .reset-link{ margin-top:14px; font-size:12px; color:#7fa3ba; cursor:pointer; text-decoration:underline; }
+  .reset-link:hover{ color:#fff; }
+
+  .main{ flex:1; padding:40px 56px; max-width:860px; }
+  .module-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 40px; animation:fadein 0.25s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .eyebrow{ font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--teal-2); font-weight:700; margin-bottom:8px; }
+  h1.module-title{ font-size:26px; margin:0 0 6px 0; color:var(--navy); }
+  .module-tagline{ font-size:14.5px; font-style:italic; color:var(--muted); margin-bottom:18px; }
+  .lead{ font-size:15.5px; color:var(--muted); line-height:1.65; margin-bottom:20px; }
+  h3.sec{ font-size:16.5px; color:var(--navy); margin:26px 0 10px 0; }
+  h3.sec:first-child{ margin-top:0; }
+  p.body-p{ font-size:14.5px; line-height:1.7; color:var(--ink); margin:0 0 12px 0; }
+
+  .points{ list-style:none; margin:0 0 18px 0; padding:0; }
+  .points li{ padding:9px 0 9px 26px; position:relative; font-size:14.5px; line-height:1.55; border-bottom:1px solid var(--border); }
+  .points li:last-child{ border-bottom:none; }
+  .points li::before{ content:""; position:absolute; left:2px; top:16px; width:8px; height:8px; border-radius:50%; background:var(--teal); }
+  .points li b{ color:var(--navy); }
+
+  .callout{ background:#eef7f5; border-left:4px solid var(--teal); padding:14px 16px; border-radius:8px; font-size:14px; color:#1a4a44; margin:16px 0; line-height:1.55; }
+  .callout-label{ font-size:11px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--teal-2); margin-bottom:6px; }
+
+  .principle-box{ background:var(--navy); color:#fff; border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .principle-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.5px; font-weight:800; color:#7fd8cd; margin-bottom:8px; }
+  .principle-statement{ font-size:16px; font-weight:700; margin-bottom:8px; line-height:1.4; }
+  .principle-desc{ font-size:13.5px; color:#c9dbe6; line-height:1.6; }
+
+  .script-box{ background:#f8f9fb; border-left:4px solid var(--navy-2); border-radius:8px; padding:16px 20px; margin:16px 0; font-size:14px; color:var(--navy); line-height:1.7; position:relative; }
+  .script-box.copyable{ padding-right:96px; }
+  .copy-btn{
+    position:absolute; top:12px; right:12px; font-size:11.5px; font-weight:700;
+    background:#fff; border:1.5px solid var(--teal); color:var(--teal-2);
+    border-radius:7px; padding:6px 12px; cursor:pointer;
+  }
+  .copy-btn:hover{ background:var(--teal); color:#fff; }
+  .copy-btn.copied{ background:var(--good); border-color:var(--good); color:#fff; }
+
+  .exercise-box{ border:1.5px dashed var(--border); border-radius:10px; padding:16px 20px; margin:18px 0; background:#fbfcfd; }
+  .exercise-label{ font-size:11px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--navy); margin-bottom:8px; }
+  .exercise-box ul{ margin:8px 0 0 0; padding-left:20px; font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+  /* Toggle (contractor type) */
+  .toggle-group{ display:flex; gap:8px; margin:14px 0 4px 0; flex-wrap:wrap; }
+  .toggle-btn{ border:1.5px solid var(--border); background:#fff; color:var(--muted); font-size:13px; font-weight:600; padding:9px 16px; border-radius:8px; cursor:pointer; }
+  .toggle-btn.active{ border-color:var(--teal); background:var(--teal); color:#fff; }
+  .toggle-panel{ display:none; }
+  .toggle-panel.active{ display:block; }
+
+  /* Channel cards */
+  .channel-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 18px 0; }
+  .channel-card{ border:1.5px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .channel-card .ch-name{ font-size:14px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .channel-card .ch-desc{ font-size:13px; color:var(--muted); line-height:1.5; }
+
+  /* Flip cards */
+  .flip-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0 18px 0; }
+  .flip-card{ border:1.5px solid var(--border); border-radius:12px; padding:16px 18px; cursor:pointer; transition:border-color 0.15s; }
+  .flip-card:hover{ border-color:var(--teal); }
+  .flip-card .fc-label{ font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--teal-2); font-weight:700; margin-bottom:8px; }
+  .flip-card .fc-front{ font-size:14px; color:var(--navy); line-height:1.5; }
+  .flip-card .fc-back{ font-size:13px; color:var(--muted); line-height:1.6; margin-top:10px; display:none; }
+  .flip-card.open .fc-back{ display:block; }
+  .flip-card .fc-hint{ font-size:11.5px; color:#9aa9b6; margin-top:10px; }
+  .flip-card.open .fc-hint{ display:none; }
+
+  /* Accordion */
+  .accordion-item{ border:1.5px solid var(--border); border-radius:10px; margin-bottom:8px; overflow:hidden; }
+  .accordion-head{ display:flex; justify-content:space-between; align-items:center; padding:13px 16px; cursor:pointer; font-size:14.5px; font-weight:600; color:var(--navy); background:#fafcfd; }
+  .accordion-head:hover{ background:#f2f7f6; }
+  .accordion-icon{ color:var(--teal-2); font-size:16px; flex-shrink:0; margin-left:10px; }
+  .accordion-body{ display:none; padding:4px 16px 16px 16px; font-size:13.5px; color:var(--muted); line-height:1.65; }
+  .accordion-item.open .accordion-body{ display:block; }
+
+  /* What's-your-move scenarios */
+  .scenario-item{ border:1.5px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .scenario-text{ font-size:14px; font-weight:600; color:var(--navy); margin-bottom:10px; line-height:1.5; }
+  .scenario-buttons{ display:flex; flex-direction:column; gap:8px; }
+  .scenario-btn{ width:100%; text-align:left; border:1.5px solid var(--border); background:#fff; color:var(--ink); font-size:13.5px; font-weight:500; padding:10px 14px; border-radius:8px; cursor:pointer; }
+  .scenario-btn:hover:not(:disabled){ border-color:var(--teal); }
+  .scenario-btn:disabled{ cursor:default; }
+  .scenario-btn.correct{ border-color:var(--good); background:#e9f7f0; color:#0f5c3a; font-weight:700; }
+  .scenario-btn.incorrect{ border-color:var(--bad); background:#fbecea; color:#8a2116; }
+  .scenario-feedback{ margin-top:10px; padding:10px 12px; border-radius:8px; background:#eef8f6; font-size:13px; color:#0f5c3a; line-height:1.5; display:none; }
+  .scenario-feedback.show{ display:block; }
+
+  /* Color legend */
+  .legend-grid{ display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 12px 0; }
+  .legend-chip{ display:flex; align-items:center; gap:8px; border:1.5px solid var(--border); border-radius:20px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--navy); cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+  .legend-chip:hover{ border-color:var(--teal); }
+  .legend-chip.active{ border-color:var(--teal); background:#eef8f6; }
+  .legend-dot{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .color-suggestions{ background:#f8f9fb; border:1.5px solid var(--border); border-radius:9px; padding:12px 16px; font-size:13.5px; color:var(--muted); line-height:1.55; margin-bottom:18px; }
+  .color-suggestions b{ color:var(--navy); }
+
+  /* Checklist */
+  .checklist{ list-style:none; margin:0 0 6px 0; padding:0; }
+  .check-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:8px; cursor:pointer; font-size:14px; transition:border-color 0.15s, background 0.15s; user-select:none; }
+  .check-item:hover{ border-color:var(--teal); }
+  .check-item.checked{ border-color:var(--teal); background:#eef8f6; }
+  .check-item.checked span:last-child{ text-decoration:line-through; color:var(--muted); }
+  .check-box{ width:20px; height:20px; border-radius:6px; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; transition:background 0.15s, border-color 0.15s; }
+  .check-item.checked .check-box{ background:var(--teal); border-color:var(--teal); }
+  .checklist-progress{ margin-top:10px; font-size:13px; color:var(--muted); }
+
+  .nav-buttons{ display:flex; justify-content:space-between; margin-top:32px; padding-top:20px; border-top:1px solid var(--border); }
+  button{ font-family:inherit; cursor:pointer; border:none; border-radius:9px; font-size:14px; font-weight:600; padding:11px 22px; transition:transform 0.1s, opacity 0.15s; }
+  button:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--teal); color:#fff; }
+  .btn-primary:hover{ background:var(--teal-2); }
+  .btn-secondary{ background:transparent; color:var(--muted); border:1px solid var(--border); }
+  .btn-secondary:hover{ background:#f0f3f5; }
+  .btn-secondary:disabled{ opacity:0.4; cursor:default; }
+
+  .quiz-progress{ font-size:12.5px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+  .question-text{ font-size:17px; font-weight:600; color:var(--navy); margin:6px 0 20px 0; line-height:1.5; }
+  .choice{ display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:13px 16px; margin-bottom:10px; font-size:14.5px; color:var(--ink); font-weight:500; }
+  .choice:hover:not(:disabled){ border-color:var(--teal); background:#f5fbfa; }
+  .choice.correct{ border-color:var(--good); background:#e9f7f0; color:#0f5c3a; }
+  .choice.incorrect{ border-color:var(--bad); background:#fbecea; color:#8a2116; }
+  .choice:disabled{ cursor:default; }
+  .feedback{ margin-top:14px; padding:12px 14px; border-radius:9px; font-size:13.5px; line-height:1.55; }
+  .feedback.correct{ background:#e9f7f0; color:#0f5c3a; }
+  .feedback.incorrect{ background:#fbecea; color:#8a2116; }
+
+  .results-hero{ text-align:center; padding:20px 0 8px 0; }
+  .score-circle{ width:140px; height:140px; border-radius:50%; background:conic-gradient(var(--teal) calc(var(--pct) * 1%), #e6ecef 0); display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; position:relative; }
+  .score-circle::before{ content:""; position:absolute; width:110px; height:110px; background:#fff; border-radius:50%; }
+  .score-circle span{ position:relative; font-size:30px; font-weight:800; color:var(--navy); }
+  .results-msg{ font-size:15px; color:var(--muted); max-width:460px; margin:0 auto 24px auto; line-height:1.6; }
+  .review-item{ border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; font-size:13.5px; }
+  .review-item .q{ font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .review-item .a{ color:var(--muted); }
+  .review-item.wrong{ border-left:4px solid var(--bad); }
+  .review-item.right{ border-left:4px solid var(--good); }
+
+  @media (max-width: 860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; height:auto; position:relative; }
+    .main{ padding:24px 20px; max-width:100%; }
+    .module-card{ padding:24px 22px; }
+    .channel-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="brand">Martal Group</div>
+    <div class="brand-title">Welcome to Martal<br>Martal Basics</div>
+    <div id="navList"></div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Progress</span><span id="progressPct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="reset-link" id="resetLink">Reset progress</div>
+  </div>
+
+  <div class="main" id="main"></div>
+</div>
+
+<script>
+/* ============================================================
+   Content
+   ============================================================ */
+const modules = [
+  {
+    id: "welcome",
+    eyebrow: "Welcome",
+    title: "The Martal Way",
+    tagline: "What we do, and how we do it.",
+    lead: "Welcome to the Martal Rep Academy. Today is about getting oriented — who we are, how the org runs day to day, and what you need set up before you dive into the tools and calling frameworks later this week.",
+    bodyHtml: `
+      <h3 class="sec">What We Do</h3>
+      <p class="body-p">At Martal, we specialize in creating custom workflows that engage prospects through multiple, highly personalized touchpoints. By leveraging a variety of channels — calls, emails, and LinkedIn — we deliver omnichannel campaigns designed to target the right accounts and key stakeholders. Our approach is focused on effectively engaging active prospects and onboarding new clients for our clients' sales teams, ensuring a smooth transition for future sales conversations.</p>
+
+      <h3 class="sec">How We Do It</h3>
+      <p class="body-p">Martal's omnichannel strategy integrates advanced market intelligence tools, providing our clients with the most accurate and relevant B2B contact information. Using our proprietary workflow, we generate sales opportunities that are specifically aligned with the ideal buyer profiles and addressable markets of each client. This strategic approach enables us to reach the right prospects, engage them effectively, and drive measurable business growth for our clients.</p>
+
+      <div class="principle-box">
+        <div class="principle-label">Who We Are</div>
+        <div class="principle-desc">Martal Group is a top lead generation & sales agency servicing B2B tech companies — a turnkey sales partner generating qualified leads, providing support staff, and sales streamlining services, right through to signed contracts. Our team specializes in creating leads for SaaS, IT services, and IoT vendors serving enterprise software, location-based services, search relevance, data annotation, video analytics, consumer insights, sales performance management, cloud backup, fleet management, AI-powered applications, and more.</div>
+      </div>
+
+      <p class="body-p">Our executives serve as an extension of our clients' sales and marketing teams — sourced to fill their sales team's calendar with new business, accelerate growth, and fill gaps in their process. We build weekly prospect lists enriched by intent data, and target decision-makers using multiple touchpoints: email marketing, LinkedIn messaging, and cold calls.</p>
+    `
+  },
+  {
+    id: "roles",
+    eyebrow: "Module 1 of 6",
+    title: "SOM & Rep Roles",
+    tagline: "Same goal, different ownership.",
+    lead: "Both roles exist for the same reason: client happiness and retention. Where they differ is what each one owns. Get this distinction now — it's the lens for everything else this week, including how you work with your SOM and how you'll judge your own progress once you're calling.",
+    bodyHtml: `
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap each card below to see the "why" behind the split.</p>
+      <div class="flip-grid">
+        <div class="flip-card" data-card="som-role">
+          <div class="fc-label">SOM / Account Manager</div>
+          <div class="fc-front"><b>Owns:</b> campaign results.<br><b>Manages expectations for:</b> the client.</div>
+          <div class="fc-hint">Tap to reveal why →</div>
+          <div class="fc-back">The SOM sits between the client's expectation and the rep's reality. Someone has to own the account-level number and be the one explaining it to the client — that's the SOM.</div>
+        </div>
+        <div class="flip-card" data-card="rep-role">
+          <div class="fc-label">Rep</div>
+          <div class="fc-front"><b>Owns:</b> individual results.<br><b>Manages expectations for:</b> themself.</div>
+          <div class="fc-hint">Tap to reveal why →</div>
+          <div class="fc-back">Only you know, day to day, whether your approach is actually converting. That makes your own numbers and pace something only you can honestly own and self-correct.</div>
+        </div>
+      </div>
+
+      <h3 class="sec">SOM / Account Manager</h3>
+      <p class="body-p">The SOM sits between the client's expectation and the rep's reality, and actively manages that gap at the campaign level. Every time a number is off pace, two things are required — tap each to expand.</p>
+      <div id="somAccordion">
+        <div class="accordion-item" data-acc="diagnosis">
+          <div class="accordion-head"><span>1. Diagnosis</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Know <i>why</i> it's off — volume, targeting, bad SQLs, wrong messaging, or the wrong rep for the account. A number being off pace is a symptom; diagnosis is finding the actual cause before reacting to it.</div>
+        </div>
+        <div class="accordion-item" data-acc="corrective">
+          <div class="accordion-head"><span>2. A Clear Next Step</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Turn that diagnosis into one clear, specific next step you can actually act on — not a general push to "do more." Vague pressure doesn't fix a targeting problem or a messaging problem; a specific next step does.</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Escalation, Not Repetition</div>
+        If a number still doesn't move after a clear next step has been given, your SOM moves to the escalation process next — not a repeat of the same reminder. That's about the SOM staying engaged with the account, not about you personally falling short.
+      </div>
+
+      <h3 class="sec">Rep</h3>
+      <p class="body-p">The rep owns their own results. Their part of this is:</p>
+      <ul class="points">
+        <li>Understanding where they actually stand — their numbers, their pace, whether what they're doing is converting.</li>
+        <li>Taking the client's ICP and product/service and translating it into messaging that builds real pipeline — not running volume against the wrong list or the wrong angle.</li>
+        <li>Raising a hand when something isn't working, instead of repeating the same approach and getting the same result.</li>
+        <li>Recognizing when an account genuinely isn't the right fit and saying so, before it turns into no results for anyone.</li>
+      </ul>
+
+      <h3 class="sec">What's Your Move?</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Same scenarios, but the real question isn't who owns it — it's what you do, given your role. Tap the move you'd make.</p>
+      <div id="rolesScenarios">
+        <div class="scenario-item">
+          <div class="scenario-text">Your numbers are off pace this month.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Wait and hope it turns around on its own</button>
+            <button class="scenario-btn" data-correct="true">Look at your own numbers honestly and flag what you're seeing to your SOM</button>
+            <button class="scenario-btn">Push harder on the exact same approach</button>
+          </div>
+          <div class="scenario-feedback">Your role is understanding where you actually stand and being honest about it — that's what gives your SOM something real to diagnose.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">You've made 40 dials today and haven't converted one.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Keep dialing the exact same way — it's a numbers game</button>
+            <button class="scenario-btn" data-correct="true">Notice the pattern and ask yourself if the list or the angle is actually working</button>
+            <button class="scenario-btn">Blame the list quietly and say nothing</button>
+          </div>
+          <div class="scenario-feedback">Only you're in the calls day to day — noticing your own conversion pattern and being honest about it is on you.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">Your SOM gave you a clear next step last week, and it hasn't fixed things yet.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Quietly go back to your old approach without saying anything</button>
+            <button class="scenario-btn" data-correct="true">Give it a real run, and if it's still not landing, say so clearly</button>
+            <button class="scenario-btn">Assume it won't work and stop trying</button>
+          </div>
+          <div class="scenario-feedback">Your part is following through and reporting back honestly — that's what tells your SOM whether it's time to escalate.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">The same opener keeps not landing, call after call.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Keep running it exactly as-is — you're not supposed to change it</button>
+            <button class="scenario-btn" data-correct="true">Raise a hand and flag it instead of repeating what isn't working</button>
+            <button class="scenario-btn">Push through without mentioning it to anyone</button>
+          </div>
+          <div class="scenario-feedback">Raising a hand instead of repeating the same approach is exactly the self-awareness this role calls for.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">This account's ICP genuinely doesn't match what you're good at selling.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Say nothing and keep grinding through it</button>
+            <button class="scenario-btn" data-correct="true">Recognize the mismatch and say so early</button>
+            <button class="scenario-btn">Wait until it's obviously failing before bringing it up</button>
+          </div>
+          <div class="scenario-feedback">Recognizing a genuine mismatch and saying so early prevents "no results for anyone" later — that's on you to name.</div>
+        </div>
+      </div>
+
+      <h3 class="sec">Where They Intersect</h3>
+      <div class="principle-box">
+        <div class="principle-label">Martal Principle</div>
+        <div class="principle-desc">The SOM brings diagnosis and direction at the account level. The rep brings self-awareness and an honest signal when something's stuck at the individual level. Neither works without the other, and both exist for the same outcome: client happiness. Formalizing this distinction lets us build the processes and resources SOMs need to do the job well, without guessing where their role ends and the rep's begins — and gives us a direct lever on retention.</div>
+      </div>
+    `
+  },
+  {
+    id: "housekeeping",
+    eyebrow: "Module 2 of 6",
+    title: "Housekeeping",
+    tagline: "The setup items to knock out today.",
+    lead: "A few things need to be set up before you're fully plugged in. None of these take long, but they matter — your signature and LinkedIn profile are often a prospect's first impression of you as a Martal rep.",
+    bodyHtml: `
+      <h3 class="sec">Email Signature</h3>
+      <p class="body-p">Set this up in your Martal Gmail account. Copy the template below and swap in your own name and title — keep the company block as-is.</p>
+      <div class="script-box copyable" id="sigBox">
+        --<br>
+        [Your Name]<br>
+        [Your Title]<br>
+        Martal Group, your on-demand sales partner<br>
+        2275 Upper Middle Rd E, Unit 101, Oakville, ON, L6H0C3, Canada<br>
+        100 Pine St Suite 1250, San Francisco, CA 94111, United States
+        <button class="copy-btn" data-copy-target="sigBox">Copy</button>
+      </div>
+
+      <h3 class="sec">LinkedIn Profile</h3>
+      <p class="body-p">Please match your LinkedIn profile to reflect this example.</p>
+      <div class="script-box copyable" id="liBox">
+        Title: Business Development Specialist<br><br>
+        • Manage the creation of an outstanding customer experience while generating, increasing, and retaining revenue for the company.<br>
+        • Recruit, train, onboard, and mentor key sales personnel.<br>
+        • Cultivate strong relationships with customers and referral partners.<br>
+        • Create clear goals for sales teams and motivate them to meet goals and solve problems.<br>
+        • Onboard new clients with outbound lead generation and sales team.<br>
+        • Create and manage copy creation for client campaigns.
+        <button class="copy-btn" data-copy-target="liBox">Copy</button>
+      </div>
+      <p class="body-p" style="font-size:13.5px; color:var(--muted);">Questions on either of these? Ask a Sales Operations Manager to help.</p>
+
+      <h3 class="sec">Invoicing</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">This section only applies to some reps — tap whichever describes you.</p>
+      <div class="toggle-group" id="invoiceToggle">
+        <button class="toggle-btn active" data-tab="direct">I invoice Martal directly</button>
+        <button class="toggle-btn" data-tab="agency">I'm with a 3rd-party agency</button>
+      </div>
+      <div class="toggle-panel active" data-panel="direct">
+        <p class="body-p">Every month, send your invoice and direct deposit information on the last day of the month, to <b>jenuka.p@martalgroup.com</b>.</p>
+        <ul class="points">
+          <li><b>Description:</b> include the names of the clients you're working on plus start and end dates. If you're still active on that account, use "present" instead of an end date.</li>
+          <li><b>Number of days:</b> total days worked on that account for the month you're billing.</li>
+          <li><b>Amount:</b> state the currency (USD or CAD) for that account/client for the month.</li>
+        </ul>
+        <div class="callout">
+          <div class="callout-label">Best Practice</div>
+          Save a copy of the example invoice you're given for future use — it saves you from rebuilding the format from scratch every month.
+        </div>
+      </div>
+      <div class="toggle-panel" data-panel="agency">
+        <p class="body-p">If you're placed with Martal through a 3rd-party agency, this direct-invoicing process doesn't apply to you — your agency handles billing on their end. Skip this section.</p>
+      </div>
+
+      <h3 class="sec">Giving Notice for Time Off</h3>
+      <p class="body-p">As contractors, you don't need to request time off or wait for approval — you just need to give Martal enough notice to plan around your absence. If you'll be out for an extended period, block off your Martal calendar with any other engagements scheduled during that workweek, and add the time off to the shared Martal Vacation/Time Off calendar. <b>Give at least two weeks' notice</b> so the team can prepare, unless it's an emergency.</p>
+
+      <h3 class="sec">Your Setup Checklist</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap each item off as you complete it.</p>
+      <ul class="checklist" id="checklist">
+        <li class="check-item" data-item="1"><span class="check-box"></span><span>Set up my email signature</span></li>
+        <li class="check-item" data-item="2"><span class="check-box"></span><span>Update my LinkedIn profile</span></li>
+        <li class="check-item" data-item="3"><span class="check-box"></span><span>Join the Martal Vacation/Time Off calendar</span></li>
+        <li class="check-item" data-item="4"><span class="check-box"></span><span>Bookmark the invoicing contact / process (if it applies to me)</span></li>
+        <li class="check-item" data-item="5"><span class="check-box"></span><span>Join my assigned Slack channels</span></li>
+      </ul>
+      <div class="checklist-progress" id="checklistProgress"></div>
+    `
+  },
+  {
+    id: "techstack",
+    eyebrow: "Module 3 of 6",
+    title: "Tech Stack Snapshot",
+    tagline: "A first look at the tools — mechanics come later this week.",
+    lead: "This is a high-level introduction to the two main tools you'll be living in day to day. The deep, hands-on mechanics — building lists, running the dialer, launching campaigns — come in a dedicated Landbase training later this week. For now, just get oriented on what each tool is for.",
+    bodyHtml: `
+      <h3 class="sec">Landbase</h3>
+      <p class="body-p">Landbase is a comprehensive Go-To-Market (GTM) automation platform that plays a crucial role in enhancing lead generation and outreach for SDRs at Martal. It integrates AI and powerful tools that streamline sourcing, engaging, and converting high-potential prospects.</p>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap each category to see what's inside it.</p>
+      <div id="landbaseAccordion">
+        <div class="accordion-item" data-acc="data-signals">
+          <div class="accordion-head"><span>Data & Signals</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">A large B2B database of verified contacts and companies, contact enrichment (emails, phone numbers, social profiles, firmographics), and market triggers (funding rounds, leadership changes, hiring activity, conference participation).</div>
+        </div>
+        <div class="accordion-item" data-acc="campaigns-messaging">
+          <div class="accordion-head"><span>Campaigns & Messaging</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Multi-channel campaigns across email, LinkedIn, and phone in one platform, AI-assisted content generation tailored to each prospect, and omni-channel sequencing for timing and follow-ups.</div>
+        </div>
+        <div class="accordion-item" data-acc="calling-workflow">
+          <div class="accordion-head"><span>Calling & Workflow</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">A parallel dialer for efficient call blocks, and a task manager to track follow-ups and campaign activity in one place.</div>
+        </div>
+        <div class="accordion-item" data-acc="ops-deliverability">
+          <div class="accordion-head"><span>Ops & Deliverability</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Domain management for email deliverability, performance analytics, and reporting to track KPIs against client goals.</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why It Matters</div>
+        By using Landbase, SDRs manage data sourcing, outreach, calling, and campaign performance in one unified platform. That cuts tool-switching, improves coordination across channels, and frees up more time for meaningful prospect conversations.
+      </div>
+
+      <h3 class="sec">LinkedIn Sales Navigator</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap the card to see what it's for.</p>
+      <div class="flip-card" data-card="sales-nav" style="max-width:100%;">
+        <div class="fc-label">LinkedIn Sales Navigator</div>
+        <div class="fc-front">A platform built specifically for sales professionals.</div>
+        <div class="fc-hint">Tap to reveal →</div>
+        <div class="fc-back">It combines LinkedIn's network data, relevant news sources, and your accounts, leads, and preferences to help you connect with and build relationships with the buyers you need to engage. We use it to prospect for the right contact, make a connection, and nurture that connection into a sales-qualified conversation with our clients.</div>
+      </div>
+    `
+  },
+  {
+    id: "time",
+    eyebrow: "Module 4 of 6",
+    title: "Time Management",
+    tagline: "Calendar blocking keeps outreach consistent.",
+    lead: "Effective time management is critical for SDRs to stay organized and maintain consistent productivity. Calendar blocking is the core technique — it keeps you focused on key tasks and ensures outreach is prioritized instead of squeezed in around everything else.",
+    bodyHtml: `
+      <h3 class="sec">Calendar Blocking for Cold Calling</h3>
+      <p class="body-p">Carve out dedicated time for client cold calling — block multiple 1–2 hour call sessions per day, per client, spread across different times to target prospects in different time zones.</p>
+      <ul class="points">
+        <li><b>Optimize outreach times:</b> varying your call block times helps you catch prospects during peak business hours in their time zone, increasing the likelihood of connecting.</li>
+        <li><b>Efficiency:</b> blocking specific sessions ensures cold calling is prioritized and you're consistently reaching new leads without interruption.</li>
+      </ul>
+
+      <h3 class="sec">Calendar Color-Coding</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Color-coding your calendar helps you quickly see where your time is going. Tap a color to see what to mark with it.</p>
+      <div class="legend-grid" id="colorLegend">
+        <div class="legend-chip" data-color="client"><span class="legend-dot" style="background:#e08a1e;"></span>Client Calls</div>
+        <div class="legend-chip" data-color="blocks"><span class="legend-dot" style="background:#1a1a1a;"></span>Call Blocks</div>
+        <div class="legend-chip" data-color="internal"><span class="legend-dot" style="background:#2563eb;"></span>Internal Meetings</div>
+        <div class="legend-chip" data-color="personal"><span class="legend-dot" style="background:#1c8a5f;"></span>Personal Time</div>
+      </div>
+      <div class="color-suggestions" id="colorSuggestions">Tap a color above to see example items to mark with it.</div>
+
+      <div class="principle-box">
+        <div class="principle-label">Why This Matters</div>
+        <div class="principle-desc">Blocking time for specific tasks keeps you from jumping between activities and wasting time. It also protects personal time — blocking it clearly, the same way you'd block a client call, is what prevents burnout on a schedule you largely manage yourself. It's also the foundation of knowing where you actually stand — the rep-side ownership from Module 1 — since a consistent schedule is what makes your numbers and pace legible to you in the first place.</div>
+      </div>
+    `
+  },
+  {
+    id: "comms",
+    eyebrow: "Module 5 of 6",
+    title: "Communication at Martal",
+    tagline: "Slack and DevRev keep a fractional team aligned.",
+    lead: "Slack is the key tool for internal and external communication at Martal — a quick, effective way to stay aligned with your team and clients, whether you're on your phone or laptop.",
+    bodyHtml: `
+      <h3 class="sec">Key Slack Channels</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap each channel to see an example of what actually gets posted there.</p>
+      <div class="flip-grid">
+        <div class="flip-card" data-card="ch-internal">
+          <div class="fc-label">Internal Client Channel</div>
+          <div class="fc-front">Reps and SOMs on a given account.</div>
+          <div class="fc-hint">Tap to reveal →</div>
+          <div class="fc-back">Discuss campaign matters, share insights, align on strategy. Example: "Getting a lot of 'wrong number' dispositions on the West Coast segment today — think the list needs a refresh?"</div>
+        </div>
+        <div class="flip-card" data-card="ch-external">
+          <div class="fc-label">External Client Channel</div>
+          <div class="fc-front">Reps, SOMs, and the client together.</div>
+          <div class="fc-hint">Tap to reveal →</div>
+          <div class="fc-back">Direct communication, sharing updates and progress on the campaign. Example: "Quick update — booked a discovery call with [Company] for Thursday, and had a great conversation with [Title] at [Company] about their Q3 priorities."</div>
+        </div>
+        <div class="flip-card" data-card="ch-positive">
+          <div class="fc-label">Positive News Channel</div>
+          <div class="fc-front">Celebratory updates and wins.</div>
+          <div class="fc-hint">Tap to reveal →</div>
+          <div class="fc-back">Flips, booked meetings, other company wins. Example: "🎉 [Rep] just flipped a 'not interested' into a booked meeting for next Tuesday!" — a space to celebrate and motivate the team. Your SOM is typically the one posting here once you've flagged the win in the Internal Client Channel.</div>
+        </div>
+        <div class="flip-card" data-card="ch-support">
+          <div class="fc-label">Technical Support Channel</div>
+          <div class="fc-front">For technical issues or tool support.</div>
+          <div class="fc-hint">Tap to reveal →</div>
+          <div class="fc-back">Example: "My dialer session won't connect to my new number — anyone else seeing this?" This is where the team helps with anything requiring technical assistance.</div>
+        </div>
+      </div>
+
+      <h3 class="sec">DevRev</h3>
+      <p class="body-p">DevRev is used for submitting tickets on any questions or technical issues related specifically to the <b>Landbase platform</b> — this gets you platform-specific support when Slack isn't the right venue.</p>
+
+      <h3 class="sec">Where Does This Go?</h3>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap the channel you'd actually post each one in.</p>
+      <div id="commsScenarios">
+        <div class="scenario-item">
+          <div class="scenario-text">"Just booked a meeting with Acme Corp for next week!"</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn" data-correct="true">Internal Client Channel</button>
+            <button class="scenario-btn">Positive News Channel</button>
+            <button class="scenario-btn">DevRev</button>
+          </div>
+          <div class="scenario-feedback">Internal Client Channel first — that's where your SOM sees it, and they'll be the one to share it in Positive News. You'd also post it in the External Client Channel with a few notes for the client — you don't post it to Positive News yourself.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">Your Landbase dialer session keeps failing to connect.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Positive News Channel</button>
+            <button class="scenario-btn" data-correct="true">DevRev</button>
+            <button class="scenario-btn">External Client Channel</button>
+          </div>
+          <div class="scenario-feedback">DevRev — Landbase-specific technical issues get a ticket there, not just a Slack post.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">You want to flag to your SOM that a saved search seems to be pulling a lot of bad-fit leads.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn" data-correct="true">Internal Client Channel</button>
+            <button class="scenario-btn">External Client Channel</button>
+            <button class="scenario-btn">Positive News Channel</button>
+          </div>
+          <div class="scenario-feedback">Internal Client Channel — this is a campaign-strategy conversation between reps and the SOM, not something the client needs to see mid-discussion.</div>
+        </div>
+        <div class="scenario-item">
+          <div class="scenario-text">You want to share a quick weekly progress update directly with the client.</div>
+          <div class="scenario-buttons">
+            <button class="scenario-btn">Internal Client Channel</button>
+            <button class="scenario-btn" data-correct="true">External Client Channel</button>
+            <button class="scenario-btn">Technical Support Channel</button>
+          </div>
+          <div class="scenario-feedback">External Client Channel — this is where reps, SOMs, and the client communicate directly on campaign progress.</div>
+        </div>
+      </div>
+
+      <h3 class="sec">Best Practices for Slack</h3>
+      <ul class="points">
+        <li><b>Stay organized:</b> make sure you're in the correct channels for each client, and use the right channel for technical questions vs. success updates vs. lead-gen insights.</li>
+        <li><b>Be proactive:</b> engage regularly — ask questions, share insights, keep everyone updated. The more you contribute, the better aligned you'll be with the team and clients.</li>
+        <li><b>Respond promptly:</b> whether it's a client message or an internal query, aim to reply quickly — this keeps communication flowing and shows you're on top of things.</li>
+        <li><b>Keep it professional:</b> Slack is more informal than email, but client-facing channels still call for concise, relevant, respectful messages.</li>
+      </ul>
+    `
+  },
+  {
+    id: "relationships",
+    eyebrow: "Module 6 of 6",
+    title: "Managing Relationships",
+    tagline: "SOMs, clients, and the rest of a fractional team.",
+    lead: "At Martal, the relationship between SDRs and Sales Operations Managers (SOMs) is vital for success. We rely on Slack as our main internal tool — where all reps on the account and the SOM collaborate on campaign details that aren't client-facing.",
+    bodyHtml: `
+      <h3 class="sec">Managing the SOM Relationship</h3>
+      <div class="callout">
+        <div class="callout-label">Back to Module 1: Roles</div>
+        Your SOM owns campaign results and diagnosis; you own your individual numbers and the honest signal when something's stuck. Reaching out early when your pace is off isn't admitting failure — it's exactly the job as defined. Staying quiet and hoping it corrects itself is the actual failure mode.
+      </div>
+      <ul class="points">
+        <li><b>Proactive communication:</b> reach out to your SOM when you're facing challenges with your campaign — struggles with outreach, or a need for strategic adjustments. They're there to support you.</li>
+        <li><b>Collaboration is key:</b> use Slack to stay aligned with your team. Regularly update each other on findings, challenges, and successes so everyone stays informed.</li>
+        <li><b>Be transparent:</b> you're all fractional team members working remotely, so don't assume others know what's going on — use Slack and email to maintain constant, clear communication.</li>
+      </ul>
+
+      <h3 class="sec">Managing the Client Relationship</h3>
+      <p class="body-p">Clients primarily engage through Slack, email, and the QA sheet — consistent updates, insights, and proactive communication (beyond just reporting booked meetings) are what build trust.</p>
+      <p class="body-p" style="color:var(--muted); font-size:13.5px;">Tap each channel to see when to use it.</p>
+      <div class="toggle-group" id="clientChannelToggle">
+        <button class="toggle-btn active" data-tab="slack">Slack</button>
+        <button class="toggle-btn" data-tab="email">Email</button>
+        <button class="toggle-btn" data-tab="calls">Client Calls</button>
+      </div>
+      <div class="toggle-panel active" data-panel="slack">
+        <p class="body-p">Quick updates, meeting confirmations, industry insights, informal check-ins — the primary channel for real-time client communication.</p>
+      </div>
+      <div class="toggle-panel" data-panel="email">
+        <p class="body-p">Weekly summaries, lead movement updates, detailed lead pass information — more formal, structured updates.</p>
+      </div>
+      <div class="toggle-panel" data-panel="calls">
+        <p class="body-p">Scheduled weekly discussions to review campaign progress, align on strategy, and provide optimization recommendations.</p>
+      </div>
+
+      <h3 class="sec">Keeping Clients Engaged Every Week</h3>
+      <p class="body-p" style="font-size:13.5px; color:var(--muted);">Even with no meetings booked yet, keep clients engaged. Tap each idea to see an example.</p>
+      <div id="engagementAccordion">
+        <div class="accordion-item" data-acc="companies">
+          <div class="accordion-head"><span>Companies you're reaching out to</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Share notable brands in the pipeline, and the personas/titles being targeted — it shows the client the outreach is real and relevant, even before meetings land.</div>
+        </div>
+        <div class="accordion-item" data-acc="prospect-interactions">
+          <div class="accordion-head"><span>Notable prospect interactions</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Example: "Had a discussion with [Title] at [Company]; they're using [Competitor] but open to revisiting in Q3." Flag any objection trends worth noting too.</div>
+        </div>
+        <div class="accordion-item" data-acc="industry-news">
+          <div class="accordion-head"><span>Industry news and market trends</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Funding announcements or regulatory changes that impact the client's ICP — AI research tools can help surface these.</div>
+        </div>
+        <div class="accordion-item" data-acc="recommendations">
+          <div class="accordion-head"><span>Client-specific recommendations</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Strategic adjustments based on performance, e.g. "seeing higher engagement from mid-market vs. enterprise."</div>
+        </div>
+        <div class="accordion-item" data-acc="pipeline">
+          <div class="accordion-head"><span>Pipeline movement</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">Updates on MQLs nearing SQL conversion, or previously unresponsive leads re-engaging.</div>
+        </div>
+        <div class="accordion-item" data-acc="competitors">
+          <div class="accordion-head"><span>Competitor mentions</span><span class="accordion-icon">+</span></div>
+          <div class="accordion-body">If a prospect references a competitor, share the insight and what it suggests about positioning.</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Best Practice</div>
+        Don't wait for the weekly client call to share updates — send them proactively through the week, keep them concise, and ask for client input ("Would you like us to emphasize this topic more?") to keep them engaged and confident in your work.
+      </div>
+
+      <h3 class="sec">Internal Communication Best Practices</h3>
+      <ul class="points">
+        <li><b>Check channels and email daily:</b> vital information — technical issues, process changes — is often shared outside scheduled meetings.</li>
+        <li><b>Timely responses:</b> the team works different hours, but replying promptly keeps everyone aligned.</li>
+        <li><b>Avoid assumptions:</b> as a fractional team, don't assume others know what's happening — document and share clearly.</li>
+        <li><b>Stay organized:</b> track key messages and updates so you can reference them quickly later.</li>
+      </ul>
+    `
+  }
+];
+
+const quiz = [
+  {
+    q: "What does a SOM/Account Manager own, versus what a rep owns?",
+    choices: [
+      "They own the exact same thing, just at different pay grades",
+      "The SOM owns campaign results and manages the client's expectations; the rep owns individual results and manages their own",
+      "The rep owns campaign results; the SOM only owns scheduling",
+      "Neither owns results — only the client does"
+    ],
+    correct: 1,
+    explain: "Both roles exist for client happiness and retention, but they split by what each owns: SOM = campaign results and client expectations; rep = individual results and their own expectations."
+  },
+  {
+    q: "When a rep's numbers are off pace and a clear next step from the SOM doesn't move them, what should happen next?",
+    choices: [
+      "The SOM repeats the same reminder until it works",
+      "The escalation process is followed instead of repeating the same reminder",
+      "Nothing — it's the client's problem to raise",
+      "The rep is removed from the account immediately with no diagnosis"
+    ],
+    correct: 1,
+    explain: "Escalation, not repetition, is what separates actually managing an account from just forwarding the client's ask."
+  },
+  {
+    q: "What's the rep's responsibility when something in their approach clearly isn't working?",
+    choices: [
+      "Keep running the same approach until it eventually converts",
+      "Raise a hand rather than repeating the same approach and getting the same result",
+      "Wait for the SOM to notice on their own",
+      "Immediately request a different account"
+    ],
+    correct: 1,
+    explain: "Self-awareness plus an honest signal is the rep's half of the SOM/rep intersection — staying quiet and hoping it self-corrects is the actual failure mode."
+  },
+  {
+    q: "What's the recommended cadence for cold-calling calendar blocks?",
+    choices: ["One 1-hour block per week per client", "Multiple 1–2 hour sessions per day, per client, at varied times", "A single all-day block once a week", "No fixed blocks — call whenever there's downtime"],
+    correct: 1,
+    explain: "Multiple 1–2 hour sessions per day per client, spread across different times, helps you catch prospects in different time zones during peak hours."
+  },
+  {
+    q: "In the calendar color-coding system, what does orange represent?",
+    choices: ["Internal meetings", "Personal time", "Client calls", "Call blocks across clients"],
+    correct: 2,
+    explain: "Orange = client calls (client-specific cold calling and outreach time)."
+  },
+  {
+    q: "Where do you go for technical issues specifically related to the Landbase platform?",
+    choices: ["The Positive News Slack channel", "DevRev", "The client's external Slack channel", "Email your SOM only"],
+    correct: 1,
+    explain: "DevRev is used for submitting tickets on Landbase-specific questions or technical issues."
+  },
+  {
+    q: "What's the difference between the Internal and External client Slack channels?",
+    choices: [
+      "There is no difference",
+      "Internal is reps + SOMs only; External includes the client for direct communication",
+      "External is only for technical issues",
+      "Internal is for the client, External is for reps only"
+    ],
+    correct: 1,
+    explain: "Internal channel = reps and SOMs discussing campaign matters. External channel = reps, SOMs, and the client together."
+  },
+  {
+    q: "How often should clients ideally hear from you, according to best practice?",
+    choices: [
+      "Only during the scheduled weekly client call",
+      "Proactively throughout the week, not just at the weekly call",
+      "Only when a meeting is booked",
+      "Once per month"
+    ],
+    correct: 1,
+    explain: "Don't wait for the weekly call — proactive updates throughout the week build trust and show consistent effort."
+  },
+  {
+    q: "If you're placed with Martal through a 3rd-party agency, what applies to you regarding invoicing?",
+    choices: [
+      "You invoice Martal directly every month like everyone else",
+      "The direct-invoicing process doesn't apply — your agency handles billing",
+      "You invoice twice a month instead of once",
+      "You don't need to track hours at all"
+    ],
+    correct: 1,
+    explain: "3rd-party agency reps skip the direct-invoicing process — their agency handles billing on their end."
+  },
+  {
+    q: "What's the deep, hands-on Landbase training (building lists, running the dialer) relative to today?",
+    choices: ["Covered in full today", "A separate, dedicated training later this week", "Not part of onboarding", "Only for GTM Engineers"],
+    correct: 1,
+    explain: "Today is a high-level tech stack overview — mechanics come in a dedicated Landbase training later in the week."
+  },
+  {
+    q: "Why is being transparent with your SOM especially important at Martal?",
+    choices: [
+      "It isn't important",
+      "You're all fractional team members working remotely, so assuming others already know what's going on creates gaps",
+      "SOMs only check in once a month",
+      "Transparency is only required with clients, not SOMs"
+    ],
+    correct: 1,
+    explain: "As a fractional, remote team, don't assume others know what's happening — proactive, documented communication avoids misunderstandings."
+  }
+];
+
+/* ============================================================
+   State
+   ============================================================ */
+const STORAGE_KEY = "day1_welcome_to_martal_progress_v1";
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return { currentIndex: 0, completedModules: [], quizAnswers: {}, quizSubmitted: false, quizIndex: 0, checklist: [] };
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+const totalSteps = modules.length + 1;
+
+function scrollMainToTop(){
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+/* ============================================================
+   Nav + progress
+   ============================================================ */
+function renderNav(){
+  const navList = document.getElementById("navList");
+  navList.innerHTML = "";
+  modules.forEach((m, i) => {
+    const done = state.completedModules.includes(m.id);
+    const active = state.currentIndex === i;
+    const el = document.createElement("div");
+    el.className = "nav-item" + (active ? " active" : "");
+    el.innerHTML = `<span class="nav-check ${done ? 'done' : ''}">${done ? '✓' : ''}</span>
+                    <span class="nav-num">${i+1}</span>
+                    <span>${m.title}</span>`;
+    el.onclick = () => goTo(i);
+    navList.appendChild(el);
+  });
+  const quizDone = state.quizSubmitted;
+  const quizActive = state.currentIndex === modules.length;
+  const qel = document.createElement("div");
+  qel.className = "nav-item" + (quizActive ? " active" : "");
+  qel.innerHTML = `<span class="nav-check ${quizDone ? 'done' : ''}">${quizDone ? '✓' : ''}</span>
+                    <span class="nav-num">${modules.length+1}</span>
+                    <span>Knowledge Check</span>`;
+  qel.onclick = () => goTo(modules.length);
+  navList.appendChild(qel);
+
+  const pct = Math.round(((state.completedModules.length + (state.quizSubmitted?1:0)) / totalSteps) * 100);
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function goTo(index){
+  state.currentIndex = index;
+  saveState();
+  render();
+}
+function markComplete(id){
+  if(!state.completedModules.includes(id)) state.completedModules.push(id);
+}
+
+/* ============================================================
+   Module rendering + interactivity
+   ============================================================ */
+function renderModule(m, idx){
+  const main = document.getElementById("main");
+  main.innerHTML = `
+    <div class="module-card">
+      <div class="eyebrow">${m.eyebrow}</div>
+      <h1 class="module-title">${m.title}</h1>
+      <div class="module-tagline">${m.tagline}</div>
+      <div class="lead">${m.lead}</div>
+      ${m.bodyHtml}
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="prevBtn" ${idx===0 ? "disabled" : ""}>← Back</button>
+        <button class="btn-primary" id="nextBtn">${idx === modules.length-1 ? "Continue to Knowledge Check →" : "Next →"}</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("prevBtn").onclick = () => { if(idx>0) goTo(idx-1); };
+  document.getElementById("nextBtn").onclick = () => {
+    markComplete(m.id);
+    saveState();
+    goTo(idx+1);
+  };
+  markComplete(m.id);
+  saveState();
+  renderNav();
+  wireModuleInteractivity(m.id);
+  scrollMainToTop();
+}
+
+function wireModuleInteractivity(id){
+  // Flip cards
+  document.querySelectorAll(".flip-card").forEach(card => {
+    card.addEventListener("click", () => card.classList.toggle("open"));
+  });
+
+  // Accordions
+  document.querySelectorAll(".accordion-item").forEach(item => {
+    const head = item.querySelector(".accordion-head");
+    head.addEventListener("click", () => {
+      item.classList.toggle("open");
+      item.querySelector(".accordion-icon").textContent = item.classList.contains("open") ? "–" : "+";
+    });
+  });
+
+  // "What's Your Move?" scenarios
+  document.querySelectorAll(".scenario-item").forEach(item => {
+    const buttons = item.querySelectorAll(".scenario-btn");
+    const feedback = item.querySelector(".scenario-feedback");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if(item.classList.contains("answered")) return;
+        item.classList.add("answered");
+        const isCorrect = btn.getAttribute("data-correct") === "true";
+        buttons.forEach(b => {
+          b.disabled = true;
+          if(b.getAttribute("data-correct") === "true") b.classList.add("correct");
+          else if(b === btn) b.classList.add("incorrect");
+        });
+        if(feedback) feedback.classList.add("show");
+      });
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute("data-copy-target");
+      const box = document.getElementById(targetId);
+      if(!box) return;
+      const clone = box.cloneNode(true);
+      clone.querySelectorAll(".copy-btn").forEach(b => b.remove());
+      const text = clone.innerText;
+      const done = () => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  // Toggles (invoicing, client channel, or any other toggle-group)
+  document.querySelectorAll(".toggle-group").forEach(group => {
+    group.querySelectorAll(".toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        group.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".toggle-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.querySelector(`.toggle-panel[data-panel="${btn.dataset.tab}"]`);
+        if(panel) panel.classList.add("active");
+      });
+    });
+  });
+
+  // Color legend suggestions (Time Management)
+  const colorLegend = document.getElementById("colorLegend");
+  if(colorLegend){
+    const suggestions = {
+      client: "Discovery calls, client check-ins, weekly campaign review calls.",
+      blocks: "Your 1–2 hour dialing sessions per client — the actual prospecting call time.",
+      internal: "SOM syncs, team standups, Martal Academy sessions, training refreshers.",
+      personal: "Lunch, workouts, appointments — anything that keeps you sane and prevents burnout."
+    };
+    const output = document.getElementById("colorSuggestions");
+    colorLegend.querySelectorAll(".legend-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        colorLegend.querySelectorAll(".legend-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const color = chip.getAttribute("data-color");
+        if(output) output.innerHTML = `<b>${chip.textContent.trim()}:</b> ${suggestions[color]}`;
+      });
+    });
+  }
+
+  // Checklist
+  const checkItems = document.querySelectorAll(".check-item");
+  if(checkItems.length){
+    checkItems.forEach(item => {
+      const itemId = item.getAttribute("data-item");
+      if(state.checklist.includes(itemId)){
+        item.classList.add("checked");
+        item.querySelector(".check-box").textContent = "✓";
+      }
+      item.addEventListener("click", () => {
+        const nowChecked = !item.classList.contains("checked");
+        item.classList.toggle("checked");
+        item.querySelector(".check-box").textContent = nowChecked ? "✓" : "";
+        if(nowChecked){
+          if(!state.checklist.includes(itemId)) state.checklist.push(itemId);
+        } else {
+          state.checklist = state.checklist.filter(x => x !== itemId);
+        }
+        saveState();
+        updateChecklistProgress();
+      });
+    });
+    updateChecklistProgress();
+  }
+  function updateChecklistProgress(){
+    const progressEl = document.getElementById("checklistProgress");
+    if(!progressEl) return;
+    progressEl.textContent = `${state.checklist.length} of ${checkItems.length} done`;
+  }
+}
+
+function fallbackCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  done();
+}
+
+/* ============================================================
+   Quiz
+   ============================================================ */
+function renderQuiz(){
+  const main = document.getElementById("main");
+  if(!state.quizSubmitted){
+    if(state.quizIndex === undefined) state.quizIndex = 0;
+    const qi = state.quizIndex;
+    const q = quiz[qi];
+    const answered = state.quizAnswers[qi] !== undefined;
+
+    main.innerHTML = `
+      <div class="module-card">
+        <div class="eyebrow">Knowledge Check</div>
+        <div class="quiz-progress">Question ${qi+1} of ${quiz.length}</div>
+        <div class="question-text">${q.q}</div>
+        <div id="choices"></div>
+        <div id="feedbackBox"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" id="prevQBtn" ${qi===0 ? "disabled" : ""}>← Back</button>
+          <button class="btn-primary" id="nextQBtn" ${answered ? "" : "disabled"}>${qi === quiz.length-1 ? "See Results →" : "Next Question →"}</button>
+        </div>
+      </div>
+    `;
+    const choicesDiv = document.getElementById("choices");
+    q.choices.forEach((c, ci) => {
+      const btn = document.createElement("button");
+      btn.className = "choice";
+      btn.textContent = c;
+      const prevAnswer = state.quizAnswers[qi];
+      if(prevAnswer !== undefined){
+        btn.disabled = true;
+        if(ci === q.correct) btn.classList.add("correct");
+        else if(ci === prevAnswer) btn.classList.add("incorrect");
+      }
+      btn.onclick = () => {
+        if(state.quizAnswers[qi] !== undefined) return;
+        state.quizAnswers[qi] = ci;
+        saveState();
+        renderQuiz();
+      };
+      choicesDiv.appendChild(btn);
+    });
+    if(answered){
+      const isCorrect = state.quizAnswers[qi] === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect ? "correct" : "incorrect");
+      fb.innerHTML = `<b>${isCorrect ? "Correct." : "Not quite."}</b> ${q.explain}`;
+      document.getElementById("feedbackBox").appendChild(fb);
+    }
+    document.getElementById("prevQBtn").onclick = () => { if(qi>0){ state.quizIndex = qi-1; saveState(); renderQuiz(); } };
+    document.getElementById("nextQBtn").onclick = () => {
+      if(qi < quiz.length-1){
+        state.quizIndex = qi+1;
+        saveState();
+        renderQuiz();
+      } else {
+        state.quizSubmitted = true;
+        saveState();
+        renderNav();
+        renderQuiz();
+      }
+    };
+  } else {
+    renderResults();
+  }
+  scrollMainToTop();
+}
+
+function renderResults(){
+  const main = document.getElementById("main");
+  let correctCount = 0;
+  const reviewHtml = quiz.map((q, i) => {
+    const ans = state.quizAnswers[i];
+    const isCorrect = ans === q.correct;
+    if(isCorrect) correctCount++;
+    return `<div class="review-item ${isCorrect ? 'right' : 'wrong'}">
+      <div class="q">${i+1}. ${q.q}</div>
+      <div class="a">Your answer: ${q.choices[ans] ?? "—"} ${isCorrect ? "" : `· Correct: ${q.choices[q.correct]}`}</div>
+    </div>`;
+  }).join("");
+  const pct = Math.round((correctCount / quiz.length) * 100);
+  let msg;
+  if(pct === 100) msg = "Perfect score — you're fully oriented and ready for the rest of the week.";
+  else if(pct >= 80) msg = "Strong result. Review the missed items below, then you're set for what's next.";
+  else if(pct >= 50) msg = "Decent start. Revisit the sections tied to the questions you missed.";
+  else msg = "Worth another pass through today's modules before moving on.";
+
+  main.innerHTML = `
+    <div class="module-card">
+      <div class="results-hero">
+        <div class="eyebrow" style="text-align:center;">Martal Basics Complete</div>
+        <div class="score-circle" style="--pct:${pct}"><span>${pct}%</span></div>
+        <div style="font-size:15px; color:var(--muted); margin-bottom:4px;">${correctCount} of ${quiz.length} correct</div>
+        <div class="results-msg">${msg}</div>
+      </div>
+      <div class="callout-label" style="margin-bottom:10px;">Review</div>
+      ${reviewHtml}
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="reviewModulesBtn">← Back to modules</button>
+        <button class="btn-primary" id="retakeBtn">Retake Quiz</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("reviewModulesBtn").onclick = () => goTo(0);
+  document.getElementById("retakeBtn").onclick = () => {
+    state.quizAnswers = {};
+    state.quizSubmitted = false;
+    state.quizIndex = 0;
+    saveState();
+    goTo(modules.length);
+  };
+}
+
+function render(){
+  if(state.currentIndex < modules.length){
+    renderModule(modules[state.currentIndex], state.currentIndex);
+  } else {
+    renderNav();
+    renderQuiz();
+  }
+}
+
+document.getElementById("resetLink").onclick = () => {
+  if(confirm("Reset all training progress?")){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    state = { currentIndex: 0, completedModules: [], quizAnswers: {}, quizSubmitted: false, quizIndex: 0, checklist: [] };
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
